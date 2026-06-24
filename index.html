@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satz des Thales – Infotext, Lückentext und Anwendung</title>
+  <style>
+    :root {
+      --blue: #17406f;
+      --light-blue: #eaf3ff;
+      --green: #167a3a;
+      --light-green: #ecfff3;
+      --orange: #f28c00;
+      --light-orange: #fff6e8;
+      --purple: #7353b6;
+      --light-purple: #f5efff;
+      --red: #b00020;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: #222;
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #071b33, #17406f);
+      color: white;
+      padding: 28px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 1.15rem;
+      color: #cde9ff;
+    }
+
+    section {
+      background: var(--card);
+      padding: 22px;
+      margin: 22px 0;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--blue);
+    }
+
+    .info {
+      border-left: 7px solid var(--blue);
+      background: linear-gradient(135deg, white, var(--light-blue));
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="text"], input[type="number"] {
+      padding: 8px;
+      border: 1px solid #aaa;
+      border-radius: 7px;
+      min-width: 110px;
+      margin: 4px;
+      font-size: 1rem;
+    }
+
+    .wide {
+      min-width: 210px;
+    }
+
+    button {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #285b99;
+    }
+
+    .result {
+      font-weight: bold;
+      margin-top: 14px;
+    }
+
+    .correct {
+      color: var(--green);
+    }
+
+    .wrong {
+      color: var(--red);
+    }
+
+    .hint {
+      background: var(--light-blue);
+      border-left: 4px solid var(--blue);
+      padding: 12px;
+      border-radius: 7px;
+      margin: 12px 0;
+    }
+
+    .wordbank {
+      background: var(--light-purple);
+      border: 1px solid #cbb8ff;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 18px;
+    }
+
+    .wordbank span {
+      display: inline-block;
+      background: white;
+      border: 1px solid #a88cff;
+      color: #3e2380;
+      padding: 5px 9px;
+      border-radius: 7px;
+      margin: 4px;
+      font-weight: bold;
+    }
+
+    svg {
+      width: 100%;
+      max-width: 620px;
+      background: #fbfdff;
+      border: 1px solid #d6e4f5;
+      border-radius: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--light-blue);
+      color: var(--blue);
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .mission {
+      background: linear-gradient(135deg, #101d33, #243c66);
+      color: white;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .mission h3 {
+      color: #ffe680;
+      margin-top: 0;
+    }
+
+    .task-box {
+      background: var(--light-orange);
+      border-left: 6px solid var(--orange);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+
+    .choice {
+      display: block;
+      margin: 9px 0;
+      padding: 10px;
+      background: #f9fbff;
+      border: 1px solid #dde8f7;
+      border-radius: 8px;
+    }
+
+    details {
+      margin-top: 14px;
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .mini-title {
+      font-weight: bold;
+      color: var(--blue);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Satz des Thales</h1>
+  <p>Infotext, Lückentext, Skizze beschriften und Anwendung ohne Pythagoras</p>
+</header>
+
+<section class="info">
+  <h2>Infotext: Was besagt der Satz des Thales?</h2>
+  <p>
+    Der Satz des Thales ist ein wichtiger Lehrsatz der Geometrie.
+    Er beschreibt einen besonderen Zusammenhang zwischen einem <strong>Halbkreis</strong>,
+    einem <strong>Durchmesser</strong> und einem <strong>rechten Winkel</strong>.
+  </p>
+  <p>
+    Liegt ein Punkt <strong>C</strong> auf einem Halbkreis über dem Durchmesser <strong>AB</strong>,
+    dann ist der Winkel <strong>∠ACB</strong> immer ein <strong>rechter Winkel</strong>.
+    Der Winkel misst also <strong>90°</strong>.
+  </p>
+  <p>
+    Der <strong>Umkehrsatz</strong> sagt:
+    Wenn der Winkel <strong>∠ACB</strong> ein rechter Winkel ist, dann liegt der Punkt <strong>C</strong>
+    auf dem Kreis mit dem Durchmesser <strong>AB</strong>.
+  </p>
+  <div class="hint">
+    Wichtig: In diesem Arbeitsblatt musst du keine Seitenlängen berechnen. Es geht nur darum,
+    rechte Winkel zu erkennen und mit dem Satz des Thales zu begründen.
+  </div>
+</section>
+
+<section>
+  <h2>1. Lückentext</h2>
+  <p>Fülle die Lücken mit den passenden Begriffen.</p>
+
+  <p>
+    Liegt ein Punkt
+    <input type="text" id="gap1" />
+    auf einem Halbkreis über dem Durchmesser
+    <input type="text" id="gap2" />,
+    dann ist der Winkel
+    <input type="text" id="gap3" />
+    ein
+    <input type="text" id="gap4" class="wide" />.
+  </p>
+
+  <p>
+    Das bedeutet:
+    ∠ACB =
+    <input type="text" id="gap5" />
+    Grad.
+  </p>
+
+  <p>
+    Dieser Zusammenhang wird als
+    <input type="text" id="gap6" class="wide" />
+    bezeichnet.
+  </p>
+
+  <p>
+    Umgekehrt gilt auch: Ist ∠ACB ein rechter Winkel, dann liegt der Punkt C auf einem
+    <input type="text" id="gap7" />
+    über dem Durchmesser
+    <input type="text" id="gap8" />.
+  </p>
+
+  <div class="wordbank">
+    <strong>Wortliste:</strong><br>
+    <span>C</span>
+    <span>AB</span>
+    <span>∠ACB</span>
+    <span>rechter Winkel</span>
+    <span>90</span>
+    <span>Satz des Thales</span>
+    <span>Halbkreis</span>
+    <span>AB</span>
+  </div>
+
+  <button onclick="checkGaps()">Lückentext prüfen</button>
+  <p id="gapResult" class="result"></p>
+</section>
+
+<section>
+  <h2>2. Skizze beschriften</h2>
+  <p>
+    Der Punkt <strong>C</strong> liegt hier bewusst <strong>nicht mittig</strong> über dem Durchmesser.
+    Trotzdem ist ∠ACB ein rechter Winkel, weil C auf dem Halbkreis über AB liegt.
+  </p>
+
+  <div class="grid">
+    <div>
+      <svg viewBox="0 0 640 390" role="img" aria-label="Thales-Skizze mit nicht mittigem Punkt C">
+        <!-- Halbkreis -->
+        <path d="M 90 285 A 230 230 0 0 1 550 285" fill="none" stroke="#17406f" stroke-width="4"/>
+        <!-- Durchmesser -->
+        <line x1="90" y1="285" x2="550" y2="285" stroke="#222" stroke-width="4"/>
+
+        <!-- Punkt C nicht mittig -->
+        <line x1="90" y1="285" x2="400" y2="105" stroke="#1261d1" stroke-width="4"/>
+        <line x1="400" y1="105" x2="550" y2="285" stroke="#1261d1" stroke-width="4"/>
+
+        <!-- rechter Winkel bei C, gedreht angedeutet -->
+        <polyline points="383,115 397,137 420,123" fill="none" stroke="#167a3a" stroke-width="4"/>
+
+        <!-- Punkte -->
+        <circle cx="90" cy="285" r="7" fill="#000"/>
+        <circle cx="550" cy="285" r="7" fill="#000"/>
+        <circle cx="400" cy="105" r="7" fill="#000"/>
+        <circle cx="320" cy="285" r="6" fill="#000"/>
+
+        <!-- Nummernlabels -->
+        <circle cx="58" cy="315" r="16" fill="#fff6e8" stroke="#f28c00"/>
+        <text x="53" y="321" font-size="18" font-weight="bold">1</text>
+
+        <circle cx="582" cy="315" r="16" fill="#fff6e8" stroke="#f28c00"/>
+        <text x="577" y="321" font-size="18" font-weight="bold">2</text>
+
+        <circle cx="425" cy="82" r="16" fill="#fff6e8" stroke="#f28c00"/>
+        <text x="420" y="88" font-size="18" font-weight="bold">3</text>
+
+        <circle cx="320" cy="320" r="16" fill="#fff6e8" stroke="#f28c00"/>
+        <text x="315" y="326" font-size="18" font-weight="bold">4</text>
+
+        <circle cx="320" cy="260" r="16" fill="#fff6e8" stroke="#f28c00"/>
+        <text x="315" y="266" font-size="18" font-weight="bold">5</text>
+
+        <circle cx="450" cy="125" r="16" fill="#fff6e8" stroke="#f28c00"/>
+        <text x="445" y="131" font-size="18" font-weight="bold">6</text>
+
+        <circle cx="210" cy="118" r="16" fill="#fff6e8" stroke="#f28c00"/>
+        <text x="205" y="124" font-size="18" font-weight="bold">7</text>
+
+        <text x="145" y="360" font-size="16" fill="#555">Punkt C liegt nicht mittig, aber auf dem Halbkreis.</text>
+      </svg>
+    </div>
+
+    <div>
+      <p><span class="badge">1</span> <input id="s1" type="text"></p>
+      <p><span class="badge">2</span> <input id="s2" type="text"></p>
+      <p><span class="badge">3</span> <input id="s3" type="text"></p>
+      <p><span class="badge">4</span> <input id="s4" type="text"></p>
+      <p><span class="badge">5</span> <input id="s5" type="text"></p>
+      <p><span class="badge">6</span> <input id="s6" type="text"></p>
+      <p><span class="badge">7</span> <input id="s7" type="text"></p>
+
+      <button onclick="checkSketch()">Skizze prüfen</button>
+      <p id="sketchResult" class="result"></p>
+
+      <details>
+        <summary>Lösung anzeigen</summary>
+        <p>
+          1 = A, 2 = B, 3 = C, 4 = M, 5 = Durchmesser AB,
+          6 = rechter Winkel, 7 = Halbkreis
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Spektakuläre Anwendungsaufgabe: Laser-Sicherheitsbogen</h2>
+
+  <div class="mission">
+    <h3>Mission im Wissenschaftspark</h3>
+    <p>
+      In einem Wissenschaftspark wird ein riesiger halbkreisförmiger Laserbogen aufgebaut.
+      Die beiden Bodenpunkte <strong>A</strong> und <strong>B</strong> bilden den Durchmesser des Halbkreises.
+      Ein Sensor kann an verschiedenen Punkten <strong>C</strong> auf dem Laserbogen befestigt werden.
+    </p>
+    <p>
+      Vom Sensor C werden zwei Laserstrahlen zu A und B gesendet. Die Technikgruppe muss entscheiden,
+      ob die beiden Laserstrahlen bei C einen rechten Winkel bilden.
+    </p>
+  </div>
+
+  <div class="task-box">
+    <p class="mini-title">Situation 1</p>
+    <p>
+      Der Sensor C liegt auf dem Halbkreis über AB.
+      Welche Aussage ist richtig?
+    </p>
+    <label class="choice"><input type="radio" name="app1" value="a"> Der Winkel ∠ACB ist 90°.</label>
+    <label class="choice"><input type="radio" name="app1" value="b"> Der Winkel ∠ACB ist nur dann 90°, wenn C genau in der Mitte liegt.</label>
+    <label class="choice"><input type="radio" name="app1" value="c"> Über den Winkel kann man nichts sagen.</label>
+  </div>
+
+  <div class="task-box">
+    <p class="mini-title">Situation 2</p>
+    <p>
+      Bei einem Test wird gemessen: ∠ACB = 90°.
+      Was folgt nach dem Umkehrsatz des Thales?
+    </p>
+    <label class="choice"><input type="radio" name="app2" value="a"> C liegt auf dem Halbkreis beziehungsweise Kreis über AB.</label>
+    <label class="choice"><input type="radio" name="app2" value="b"> C muss genau über dem Mittelpunkt M liegen.</label>
+    <label class="choice"><input type="radio" name="app2" value="c"> A, B und C liegen auf einer geraden Linie.</label>
+  </div>
+
+  <div class="task-box">
+    <p class="mini-title">Begründung</p>
+    <p>
+      Vervollständige den Satz:
+      Weil AB der
+      <input type="text" id="reason1">
+      ist und C auf dem
+      <input type="text" id="reason2">
+      liegt, ist ∠ACB ein
+      <input type="text" id="reason3" class="wide">.
+    </p>
+  </div>
+
+  <button onclick="checkApplication()">Anwendungsaufgabe prüfen</button>
+  <p id="applicationResult" class="result"></p>
+
+  <details>
+    <summary>Merke für die Anwendung</summary>
+    <p>
+      C muss nicht genau in der Mitte des Halbkreises liegen. Jeder Punkt C auf dem Halbkreis über AB
+      erzeugt einen rechten Winkel bei C.
+    </p>
+  </details>
+</section>
+
+<script>
+  function normalize(text) {
+    return text.trim().toLowerCase()
+      .replaceAll("ä", "ae")
+      .replaceAll("ö", "oe")
+      .replaceAll("ü", "ue")
+      .replaceAll("ß", "ss")
+      .replaceAll("∠", "winkel ");
+  }
+
+  function checkInput(id, accepted) {
+    const input = document.getElementById(id);
+    const value = normalize(input.value);
+    const ok = accepted.map(normalize).includes(value);
+    input.style.borderColor = ok ? "green" : "crimson";
+    return ok;
+  }
+
+  function checkGaps() {
+    let points = 0;
+    const total = 8;
+
+    if (checkInput("gap1", ["C"])) points++;
+    if (checkInput("gap2", ["AB"])) points++;
+    if (checkInput("gap3", ["∠ACB", "Winkel ACB", "ACB"])) points++;
+    if (checkInput("gap4", ["rechter Winkel", "rechten Winkel"])) points++;
+    if (checkInput("gap5", ["90", "90°", "neunzig"])) points++;
+    if (checkInput("gap6", ["Satz des Thales", "Thales"])) points++;
+    if (checkInput("gap7", ["Halbkreis", "Kreis", "Thaleskreis"])) points++;
+    if (checkInput("gap8", ["AB"])) points++;
+
+    const result = document.getElementById("gapResult");
+    result.textContent = "Du hast " + points + " von " + total + " Lücken richtig.";
+    result.className = points === total ? "result correct" : "result wrong";
+  }
+
+  function checkSketch() {
+    let points = 0;
+    const total = 7;
+
+    if (checkInput("s1", ["A"])) points++;
+    if (checkInput("s2", ["B"])) points++;
+    if (checkInput("s3", ["C"])) points++;
+    if (checkInput("s4", ["M", "Mittelpunkt"])) points++;
+    if (checkInput("s5", ["Durchmesser", "AB", "Durchmesser AB", "Strecke AB"])) points++;
+    if (checkInput("s6", ["rechter Winkel", "rechten Winkel", "90", "90°", "90 Grad"])) points++;
+    if (checkInput("s7", ["Halbkreis", "Thaleskreis"])) points++;
+
+    const result = document.getElementById("sketchResult");
+    result.textContent = "Du hast " + points + " von " + total + " Beschriftungen richtig.";
+    result.className = points === total ? "result correct" : "result wrong";
+  }
+
+  function radioCorrect(name, correctValue) {
+    const selected = document.querySelector('input[name="' + name + '"]:checked');
+    return selected && selected.value === correctValue;
+  }
+
+  function checkApplication() {
+    let points = 0;
+    const total = 5;
+
+    if (radioCorrect("app1", "a")) points++;
+    if (radioCorrect("app2", "a")) points++;
+    if (checkInput("reason1", ["Durchmesser", "Durchmesser AB"])) points++;
+    if (checkInput("reason2", ["Halbkreis", "Thaleskreis"])) points++;
+    if (checkInput("reason3", ["rechter Winkel", "rechten Winkel"])) points++;
+
+    const result = document.getElementById("applicationResult");
+    result.textContent = "Du hast " + points + " von " + total + " Punkten richtig.";
+    result.className = points === total ? "result correct" : "result wrong";
+  }
+</script>
+
+</body>
+</html>
